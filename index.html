@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>国际植物状态与意识科学研究所</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="#" class="home-button" data-section="homepage">返回主页</a>
+            <div class="language-switcher">
+                <button id="lang-toggle" class="lang-btn">English</button>
+            </div>
+            <h1 id="main-title">国际植物状态与意识科学研究所</h1>
+            <p id="main-subtitle">探索植物状态与意识科学的前沿研究</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            
+            <li><a href="#" data-section="lab-introduction">研究</a></li>
+            <li><a href="#" data-section="research-areas">研究方向</a></li>
+            <li class="dropdown">
+                <a href="#" class="dropbtn" data-section="team">团队</a>
+                <div class="dropdown-content">
+                    <a href="#" data-section="faculty-team">师资队伍</a>
+                    <a href="#" data-section="student-team">学生队伍</a>
+                    <a href="#" data-section="collaborative-team">合作团队</a>
+                </div>
+            </li>
+            <li><a href="#" data-section="research-projects">论文</a></li>
+            <li><a href="#" data-section="lab-papers">项目与经费</a></li>
+            <li><a href="#" data-section="team-photos">设备</a></li>
+            <li><a href="#" data-section="consulting-center">加入我们</a></li>
+            <li><a href="#" data-section="ai-chat">AI交互</a></li>
+            <li><a href="#" data-section="about">关于</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div id="homepage" class="homepage-content">
+                            <div class="homepage-welcome">
+                    <div class="homepage-content-row">
+                        <!-- 照片轮播板块 -->
+                        <div class="photo-carousel-section">
+                            <div class="photo-carousel-container">
+                                <div class="photo-carousel">
+                                    <img src="images/2023年6月12日卫健委参观3.png" alt="卫健委参观3" class="carousel-image active">
+                                    <img src="images/2023年6月12日卫健委参观4.png" alt="卫健委参观4" class="carousel-image">
+                                    <img src="images/2023年6月2日中山项目交流.png" alt="中山项目交流" class="carousel-image">
+                                    <img src="images/2023年比利时领事参观.png" alt="比利时领事参观" class="carousel-image">
+                                </div>
+                                <!-- 轮播导航小点 -->
+                                <div class="carousel-dots">
+                                    <span class="dot active" data-index="0"></span>
+                                    <span class="dot" data-index="1"></span>
+                                    <span class="dot" data-index="2"></span>
+                                    <span class="dot" data-index="3"></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 近期出版模块 -->
+                        <div class="recent-publications-section">
+                            <h3 id="recent-publications-title">近期出版</h3>
+                            <div class="recent-publications-container">
+                                <div class="publication-item">
+                                    <h4>Neural mechanisms of consciousness recovery in disorders of consciousness</h4>
+                                    <p>Steven Dirk LAUREYS et al.</p>
+                                    <span class="publication-journal">Nature Neuroscience, 2025</span>
+                                </div>
+                                <div class="publication-item">
+                                    <h4>Neurodegenerative pathways in cognitive decline</h4>
+                                    <p>狄海波 et al.</p>
+                                    <span class="publication-journal">Journal of Neuroscience, 2025</span>
+                                </div>
+                                <div class="publication-item">
+                                    <h4>Cognitive neural networks and plasticity mechanisms</h4>
+                                    <p>陈研 et al.</p>
+                                    <span class="publication-journal">Neuron, 2024</span>
+                                </div>
+                                <div class="publication-item">
+                                    <h4>Advanced neuroimaging techniques for brain function analysis</h4>
+                                    <p>郑明 et al.</p>
+                                    <span class="publication-journal">NeuroImage, 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="content-container" class="content-container" style="display: none;">
+            <!-- 内容将通过JavaScript动态加载 -->
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 确保主页在页面加载时显示
+            document.getElementById('homepage').style.display = 'block';
+            document.getElementById('content-container').style.display = 'none';
+            
+            // 照片轮播功能
+            let currentIndex = 0;
+            const images = document.querySelectorAll('.carousel-image');
+            const dots = document.querySelectorAll('.dot');
+            const totalImages = images.length;
+            let carouselInterval;
+
+            // 显示指定索引的图片
+            function showImage(index) {
+                // 隐藏当前图片
+                images[currentIndex].classList.remove('active');
+                dots[currentIndex].classList.remove('active');
+                
+                // 更新当前索引
+                currentIndex = index;
+                
+                // 显示新图片
+                images[currentIndex].classList.add('active');
+                dots[currentIndex].classList.add('active');
+            }
+
+            // 显示下一张图片
+            function showNextImage() {
+                const nextIndex = (currentIndex + 1) % totalImages;
+                showImage(nextIndex);
+            }
+
+            // 为小点添加点击事件
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    showImage(index);
+                    // 重置自动轮播计时器
+                    resetCarouselInterval();
+                });
+            });
+
+            // 重置自动轮播计时器
+            function resetCarouselInterval() {
+                clearInterval(carouselInterval);
+                carouselInterval = setInterval(showNextImage, 3000);
+            }
+
+            // 启动自动轮播
+            carouselInterval = setInterval(showNextImage, 3000);
+        });
+    </script>
+    </body>
+</html>
